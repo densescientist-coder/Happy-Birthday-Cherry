@@ -1,0 +1,163 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #111;
+    overflow: hidden;
+    font-family: 'Verdana', sans-serif;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    z-index: 1;
+}
+
+/* Button Layout positioning at the bottom center */
+.btn-container {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+#openBtn {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 75, 43, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#openBtn:hover {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 75, 43, 0.6);
+}
+
+/* Modal Popup Window Overlay Box Background */
+.modal {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Open phase helper class managed via JS */
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+}
+
+/* Glass-morphism inner message box design container */
+.modal-content {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 40px;
+    max-width: 480px;
+    width: 85%;
+    border-radius: 24px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.6);
+    position: relative;
+    transform: scale(0.85) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal.show .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+/* ====== TEXT ENTRY ANIMATIONS ====== */
+
+/* 1. Header Title Animation */
+.modal-content h2.anim-title {
+    margin-top: 0;
+    font-size: 26px;
+    color: #ff6584;
+    letter-spacing: 1px;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: transform 0.5s ease 0.3s, opacity 0.5s ease 0.3s;
+}
+
+.modal.show .modal-content h2.anim-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 2. Staggered Word Fade Animation */
+.anim-body p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #f0f0f0;
+    margin: 15px 0;
+}
+
+.anim-body span {
+    display: inline-block;
+    font-size: 16px;
+    opacity: 0;
+    transform: translateY(8px);
+    margin-right: 4px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Triggers when the parent modal becomes visible */
+.modal.show .anim-body span {
+    opacity: 1;
+    transform: translateY(0);
+    /* Multiplies the --i step by 75ms to stagger the words cleanly */
+    transition-delay: calc(var(--i) * 0.075s + 0.5s);
+}
+
+/* 3. Floating Signature Popup Animation */
+.signature {
+    margin-top: 35px !important;
+    font-size: 20px !important;
+    font-style: italic;
+    font-weight: bold;
+    color: #ffd700 !important;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease 2.7s, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 2.7s;
+}
+
+.modal.show .signature {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Close UI button top right corner option */
+.close-popup {
+    position: absolute;
+    top: 15px;
+    right: 22px;
+    color: #bbb;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-popup:hover {
+    color: #fff;
+}
